@@ -61,12 +61,40 @@ export interface StopwatchConfig {
   useStopwatchTimes: boolean;
 }
 
+/** An action which can be recorded at a tracking or penalty station */
+export interface ActionConfig {
+  description: string;
+  trackingCd: string;
+  /** Default quantity.  0 or undefined hides the quantity field on tracking stations. */
+  defaultQty?: number;
+  defaultSeverity?: number;
+  time?: string;
+  /** Omit the quantity when entering this code */
+  hideQuantity?: boolean;
+  /** Omit the location when entering this code */
+  hideLocation?: boolean;
+}
+
+export interface ActionLocation {
+  description: string;
+  locationCd: string;
+}
+
 export interface TrackingStation {
   name: string;
   description?: string;
   trackingCd?: string;
   isNumeric?: boolean;
   defaultQty?: number;
+  /** Codes offered by the station, the first is the default.  When present, used instead of the single code above. */
+  codes?: ActionConfig[];
+  locations?: ActionLocation[];
+}
+
+/** The exact codes and locations to offer when entering a penalty, to be used as is */
+export interface PenaltyConfig {
+  codes: ActionConfig[];
+  locations?: ActionLocation[];
 }
 
 /** Public regatta settings */
@@ -90,9 +118,11 @@ export interface RegattaInfo {
   NtpServers?: string[];
   NumDays: string;
   PenaltyLocations?: string;
+  /** When present, used instead of CustomCodes and PenaltyLocations. */
+  PenaltyConfig?: PenaltyConfig;
   PointsEngine: string;
   PursuitGroupInterval?: number;
-  RMConfig: RMConfigSummary;
+  RMConfig?: RMConfigSummary;
   RMPublishDisable: boolean;
   RaceType: RaceType;
   ResultWaypoints: string;
