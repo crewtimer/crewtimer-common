@@ -89,12 +89,26 @@ export interface TrackingStation {
   /** Codes offered by the station, the first is the default.  When present, used instead of the single code above. */
   codes?: ActionConfig[];
   locations?: ActionLocation[];
+  /** Allow images to be attached to an entry.  Off if missing. */
+  enableImages?: boolean;
+  /** Allow a severity to be selected.  Off if missing. */
+  enableSeverity?: boolean;
+  /** Record entries by scanning a barcode, QR code or NFC tag.  Off if missing. */
+  enableScan?: boolean;
 }
 
 /** The exact codes and locations to offer when entering a penalty, to be used as is */
 export interface PenaltyConfig {
   codes: ActionConfig[];
   locations?: ActionLocation[];
+  /** Allow images to be attached to a penalty.  Off if missing. */
+  enableImages?: boolean;
+}
+
+/** Regatta wide options for the mobile app */
+export interface MobileOptions {
+  /** Hide the Official and Review buttons.  Shown if missing. */
+  disableOfficialAction?: boolean;
 }
 
 /** Public regatta settings */
@@ -114,6 +128,7 @@ export interface RegattaInfo {
   InfoText?: string;
   LiveConfig?: KeyMap;
   LogoURL?: string;
+  MobileOptions?: MobileOptions;
   Name: string;
   NtpServers?: string[];
   NumDays: string;

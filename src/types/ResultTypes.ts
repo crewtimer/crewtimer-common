@@ -1,6 +1,6 @@
 import { Event, EventList } from './Event';
 import { KeyMap } from './KeyMap';
-import { PenaltyConfig, RegattaInfo, TrackingStation } from './ServerTypes';
+import { MobileOptions, PenaltyConfig, RegattaInfo, TrackingStation } from './ServerTypes';
 export interface EntryProgressItem {
   c?: string; // Control station status (Launch, etc)
   e?: string; // exception status (DNS, DNF, etc)
@@ -27,6 +27,7 @@ export interface ResultRegattaInfo {
   HandicapMultiplier: string;
   InfoText: string;
   LogoURL: string;
+  MobileOptions?: MobileOptions;
   Name: string;
   NumDays: string;
   NumEntries: number;
